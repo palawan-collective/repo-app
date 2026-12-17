@@ -1,0 +1,29 @@
+# Dependencies
+node_modules/
+
+# Build output
+.next/
+out/
+build/
+
+# Environment files (never commit secrets)
+.env
+.env*.local
+.env.omv
+
+# Vercel/Turbopack noise
+.vercel/
+.turbo/
+*.tsbuildinfo
+
+# Operating system junk
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+npm-debug.log*
+
+# Python caches
+__pycache__/
+*.pyc
