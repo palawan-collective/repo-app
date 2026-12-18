@@ -11,7 +11,9 @@ WORKDIR /app
 COPY package.json package-lock.json ./
 RUN npm ci
 COPY . .
-RUN npm run build
+# DATABASE_URL is only needed so `next build` can collect page data; the real
+# runtime URL is injected by the orchestration layer when the container starts.
+RUN DATABASE_URL=postgresql://build:build@127.0.0.1:5432/build npm run build
 
 FROM node:22-bookworm-slim AS runner
 WORKDIR /app
