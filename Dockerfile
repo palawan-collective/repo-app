@@ -13,7 +13,8 @@ RUN npm ci
 COPY . .
 # DATABASE_URL is only needed so `next build` can collect page data; the real
 # runtime URL is injected by the orchestration layer when the container starts.
-RUN DATABASE_URL=postgresql://build:build@127.0.0.1:5432/build npm run build
+# NODE_OPTIONS caps the heap so the build fits on small self-hosted machines.
+RUN DATABASE_URL=postgresql://build:build@127.0.0.1:5432/build NODE_OPTIONS=--max-old-space-size=2048 npm run build
 
 FROM node:22-bookworm-slim AS runner
 WORKDIR /app
